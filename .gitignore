@@ -1,0 +1,11 @@
+# Build artifacts
+*.exe
+*.o
+*.obj
+*.pdb
+*.ilk
+*.out
+
+# Runtime overlay & patch cache
+_ftml_overlay/
+*.bbpatch2

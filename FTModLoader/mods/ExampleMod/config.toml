@@ -1,0 +1,5 @@
+enabled = true
+include = ["."]
+name = "Example FT Mod"
+version = "1.0"
+author = "User"

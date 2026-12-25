@@ -1,0 +1,29 @@
+# FTModLoader 全局配置文件（兼容 DivaModLoader 风格）
+enabled = true
+
+# FT (CUSA05030) 原版游戏根目录（包含 rom_ps4_fix/ 等目录，不修改原文件）
+game_dir = "."
+
+# Mod 存放目录（每个子目录内放置 config.toml 和 rom/ 或 rom_ps4_fix/）
+mods = "mods"
+
+# 生成的虚拟覆盖目录（使用硬链接零额外空间占用，传给 bb-probe.exe --app0）
+overlay_dir = "_ftml_overlay"
+
+# Mod 加载优先级（排在前面的优先级更高；注释掉或删除本行则按文件夹字母序加载）
+# priority = ["Example Song Pack", "Another Mod"]
+
+# 自动生成 FT CUSA05030 PVID 上限破解补丁（0..999 -> 0..9999，输出 BBPATCH2 格式）
+use_vfs = true               # 运行时 VFS 重定向（免重建硬链接目录，需配套 bb-probe v6）
+pvid_limit_patch = true      # 启用 32 位无限 PVID（最高 10 位数 2,147,483,646）
+song_limit_patch = true      # 启用 300 首 SaveData 溢出存档 Hook
+sprite_limit_patch = true    # 启用 Sprite Set 上限扩展（4096 -> 32768）
+module_limit_patch = true    # 启用服装 Module/Customize ID + str_array 无限扩展
+legacy_bbpatch2 = false      # 仅兼容旧版未打 Hook 的 bb-probe.exe（4位上限）
+patch_output = "ftml_pvid_unlock.bbpatch2"
+
+# （可选）填写 bb-probe.exe 与 eboot 路径后，双击 FTModLoader.exe 可直接启动游戏；
+# 留空则只生成覆盖目录和补丁文件，方便配合其他脚本启动。
+probe_exe = ""
+eboot_path = ""
+extra_args = ""

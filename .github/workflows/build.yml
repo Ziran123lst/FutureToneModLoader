@@ -1,0 +1,35 @@
+name: Build Windows x64
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: false
+          install: mingw-w64-x86_64-gcc mingw-w64-x86_64-zlib
+      - name: Compile FTModLoader & FTModLoaderGUI
+        run: |
+          cd FTModLoader
+          windres gui_manifest.rc -O coff -o gui_manifest.o
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror -DHAVE_ZLIB FTModLoader.cpp -o FTModLoader.exe -lz -lshell32 -static -static-libgcc -static-libstdc++
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror -municode -DUNICODE -D_UNICODE -mwindows FTModLoaderGUI.cpp gui_manifest.o -o FTModLoaderGUI.exe -lcomctl32 -lcomdlg32 -lshell32 -lole32 -luuid -static -static-libgcc -static-libstdc++
+          strip FTModLoader.exe FTModLoaderGUI.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FTModLoader-Win64
+          path: |
+            FTModLoader/FTModLoader.exe
+            FTModLoader/FTModLoaderGUI.exe
+            FTModLoader/config.toml
+            FTModLoader/README.md

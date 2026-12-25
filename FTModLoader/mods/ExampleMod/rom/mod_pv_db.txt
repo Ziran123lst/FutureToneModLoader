@@ -1,0 +1,4 @@
+# 示例 MM+ mod_pv_db.txt（演示 7 位数自定义 PVID）
+pv_1000001.song_name=Example Custom Song
+pv_1000001.song_name_en=Example Custom Song
+pv_1000001.bpm=150
